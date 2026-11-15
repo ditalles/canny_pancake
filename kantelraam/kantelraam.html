@@ -1,0 +1,486 @@
+<title>Kantelraam 980 × 495</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: werktekening-blad — stempel, invoer + uitkomst, aanzicht breed, doorsnede + hoekdetail, zaagplan, volgorde */
+:root{
+  --paper:#f2f4f3; --sheet:#fbfcfb; --ink:#1c2428; --muted:#5f6b70; --rule:#c9d0d1;
+  --wood:#e2c191; --wood2:#ecd3a9; --wood-line:#8a5a2b; --glass:#cfe5ee; --glass-line:#5d8ea3;
+  --dim:#1d56c4; --spon:#b3264d; --band:#2b2b2b; --kit:#7c8a90;
+  --ok:#1f7a45; --warn:#a86400; --bad:#b3263a;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11161a; --sheet:#171d22; --ink:#e3e9ec; --muted:#9aa7ae; --rule:#2c363d;
+  --wood:#6e5132; --wood2:#86643f; --wood-line:#d9a96f; --glass:#1d3a47; --glass-line:#7fb6cc;
+  --dim:#7ea8ff; --spon:#ff6f95; --band:#d0d0d0; --kit:#9fb0b8;
+  --ok:#4cc683; --warn:#f0a83a; --bad:#ff6b7d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11161a; --sheet:#171d22; --ink:#e3e9ec; --muted:#9aa7ae; --rule:#2c363d;
+  --wood:#6e5132; --wood2:#86643f; --wood-line:#d9a96f; --glass:#1d3a47; --glass-line:#7fb6cc;
+  --dim:#7ea8ff; --spon:#ff6f95; --band:#d0d0d0; --kit:#9fb0b8;
+  --ok:#4cc683; --warn:#f0a83a; --bad:#ff6b7d; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:20px}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+h3{font-family:var(--f-display);font-size:16px;text-transform:uppercase;letter-spacing:.05em;margin:0;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+
+.stamp{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.stamp table{border-collapse:collapse;font-size:12px}
+.stamp td{border:1px solid var(--rule);padding:4px 10px}
+.stamp td:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.stamp td.mono{font-family:var(--f-mono)}
+@media (max-width:640px){.stamp{grid-template-columns:1fr}}
+
+.panel{background:var(--sheet);border:1px solid var(--rule);padding:18px;display:grid;gap:14px;min-width:0}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.top{grid-template-columns:1fr}}
+
+.inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.inputs label{display:grid;gap:3px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;align-content:end}
+.inputs input{font:500 16px var(--f-mono);padding:7px 9px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);width:100%}
+.inputs input:focus-visible{outline:2px solid var(--dim);outline-offset:1px}
+.group-t{font-family:var(--f-display);font-size:15px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:600 13px var(--f-body);padding:6px 12px;border:1.5px solid var(--dim);background:transparent;color:var(--dim);cursor:pointer}
+.presets button:hover,.presets button:focus-visible{background:var(--dim);color:var(--sheet);outline:none}
+
+.results{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;align-items:baseline;margin:0}
+.results dt{color:var(--muted)}
+.results dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600}
+.results .sep{grid-column:1/-1;border-top:1px solid var(--rule);margin:4px 0}
+.pill{display:inline-block;padding:2px 10px;font-size:13px;font-weight:600;border:1.5px solid currentColor}
+.pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.bad{color:var(--bad)}
+.verdict{display:grid;gap:6px}
+
+.drawings{display:grid;gap:20px}
+.stack{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}
+figure{margin:0;background:var(--sheet);border:1px solid var(--rule);padding:14px;display:grid;gap:8px;min-width:0}
+figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+figcaption b{font-family:var(--f-display);font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+figcaption span{font-size:12px;color:var(--muted)}
+.drw{width:100%;height:auto;display:block}
+.front-box{max-width:900px;margin:0 auto;width:100%}
+
+svg text{fill:var(--ink);font-family:var(--f-mono)}
+svg .lbl{font-family:var(--f-display);font-weight:600;letter-spacing:.06em}
+svg *{vector-effect:non-scaling-stroke}
+.wood{fill:var(--wood);stroke:var(--wood-line);stroke-width:1.4}
+.lat{fill:var(--wood2);stroke:var(--wood-line);stroke-width:1.2}
+.hatch{stroke:var(--wood-line);stroke-width:.5;opacity:.5}
+.glass{fill:var(--glass);stroke:var(--glass-line);stroke-width:1.2}
+.glare{stroke:var(--sheet);stroke-width:3;opacity:.7}
+.hidden{fill:none;stroke:var(--glass-line);stroke-width:1;stroke-dasharray:6 4}
+.hid-ink{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3}
+.seam{stroke:var(--spon);stroke-width:2.2;fill:none}
+.dim line{stroke:var(--dim);stroke-width:1}
+.dim .ext{stroke-width:.7;opacity:.7}
+.dim text{fill:var(--dim)}
+.leader{stroke:var(--muted);stroke-width:.8;fill:none}
+.band{fill:var(--band)}
+.kit{fill:var(--kit)}
+.screw{stroke:var(--ink);stroke-width:1.8;fill:none}
+.hinge{fill:var(--ink)}
+.brk{fill:none;stroke:var(--ink);stroke-width:1}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px dashed;vertical-align:middle;margin-right:6px}
+.note{font-size:13px;color:var(--muted);max-width:75ch}
+
+.lat-bar{display:flex;height:42px;border:1.5px solid var(--wood-line);overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 18px,color-mix(in srgb,var(--wood-line) 12%,transparent) 18px 19px)}
+.piece{background:var(--wood);border-right:3px solid var(--ink);display:grid;place-items:center;font:600 12px var(--f-mono);min-width:0;overflow:hidden;white-space:nowrap;color:var(--ink)}
+.piece.l{background:var(--wood2)}
+.rest{display:grid;place-items:center;font:12px var(--f-mono);color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}
+.lat-scale{display:flex;justify-content:space-between;font:11px var(--f-mono);color:var(--muted)}
+.plan{display:grid;gap:18px}
+.plan-group{display:grid;gap:10px}
+
+ol.steps{margin:0;padding-left:22px;display:grid;gap:8px;max-width:75ch}
+ol.steps li::marker{font-family:var(--f-display);font-weight:700;color:var(--dim)}
+</style>
+
+<div class="wrap">
+  <header class="stamp">
+    <div style="display:grid;gap:6px">
+      <h1>Kantelraam 980 × 495</h1>
+      <p class="muted">Werktekening voor een valraam zoals het oude raam: een frame van balken met een vaste lat binnen en een glaslat buiten. Het oude dubbele glas komt ertussen. Pas de maten aan, dan rekenen alle tekeningen mee.</p>
+    </div>
+    <table>
+      <tr><td>Bouwwijze</td><td>Balk + 2 latten</td></tr>
+      <tr><td>Raam</td><td class="mono" id="st-raam"></td></tr>
+      <tr><td>Balk</td><td class="mono" id="st-balk"></td></tr>
+      <tr><td>Hout</td><td>Meranti</td></tr>
+      <tr><td>Maten</td><td class="mono">in mm</td></tr>
+    </table>
+  </header>
+
+  <section class="top">
+    <div class="panel">
+      <span class="group-t">Raam en balk</span>
+      <div class="inputs">
+        <label for="B">Breedte raam<input id="B" type="number" value="980" inputmode="numeric"></label>
+        <label for="H">Hoogte raam<input id="H" type="number" value="495" inputmode="numeric"></label>
+        <label for="T">Dikte raam totaal<input id="T" type="number" value="40" inputmode="numeric"></label>
+        <label for="w">Breedte balk<input id="w" type="number" value="40" inputmode="numeric"></label>
+      </div>
+      <div class="presets">
+        <button type="button" data-total="40" data-w="40">Zoals oud raam (40 totaal)</button>
+        <button type="button" data-t="45" data-w="45">Schaaflat 45 × 45</button>
+        <button type="button" data-t="44" data-w="44">Vuren balk 44 × 44</button>
+      </div>
+      <span class="group-t">Latten en glas</span>
+      <div class="inputs">
+        <label for="lb">Latbreedte (opleg)<input id="lb" type="number" value="15" inputmode="numeric"></label>
+        <label for="ob">Buitenkant tot glas<input id="ob" type="number" value="17" inputmode="numeric"></label>
+        <label for="sp">Glasspeling/kant<input id="sp" type="number" value="3" inputmode="numeric"></label>
+        <label for="gB">Glas breedte<input id="gB" type="number" value="894" inputmode="numeric"></label>
+        <label for="gH">Glas hoogte<input id="gH" type="number" value="409" inputmode="numeric"></label>
+        <label for="g">Glas dikte<input id="g" type="number" value="12" inputmode="numeric"></label>
+        <label for="a">Afdeklat dikte<input id="a" type="number" value="0" inputmode="numeric"></label>
+        <label for="L">Lengte balklat<input id="L" type="number" value="2400" inputmode="numeric"></label>
+      </div>
+      <p class="note">De glasmaat 894 × 409 is een voorbeeld, want het oude glas is nog niet gemeten. Vul de echte maat in, dan zie je meteen hoe breed de balk moet zijn. Opbouw volgens je schets van het oude raam: binnenlat 9, glas met band 14–16, glaslat 15. Dat zijn de standaardlatten O1 (9 × 33) en F2 (15 × 33). Buitenkant tot glas is daarom 15 + 2 = 17. Meet de glasdikte na als het glas eruit is.</p>
+    </div>
+    <div class="panel">
+      <span class="group-t">Uitkomst</span>
+      <dl class="results" id="results"></dl>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </section>
+
+  <section class="drawings">
+    <figure>
+      <figcaption><b>Binnenaanzicht</b><span>Schaal ca. 1:10, zo zie je het vanuit de kamer</span></figcaption>
+      <div class="front-box" id="front"></div>
+      <div class="legend">
+        <span><i style="color:var(--glass-line)"></i>glasrand (achter de lat)</span>
+        <span><i style="color:var(--dim);border-top-style:solid"></i>maatlijn</span>
+      </div>
+    </figure>
+    <figure>
+      <figcaption><b>Dwarsdoorsnede: origineel en jouw raam</b><span>Horizontaal gesneden door stijl en kozijn, schaal ca. 2:1</span></figcaption>
+      <div id="compare" style="max-width:900px;width:100%;margin:0 auto"></div>
+      <p class="note">Links zie je hoe zo'n raam oorspronkelijk werd gemaakt: een profiel uit één stuk met een sponning, enkel glas en stopverf buiten. Rechts zie je jouw raam: later aangepast voor dubbel glas, met een balk, een binnenlat, en een glaslat buiten. Beide vallen in de kozijnsponning van 41,5 mm en slaan buiten tegen de aanslag van het kozijn.</p>
+    </figure>
+    <div class="stack">
+      <figure>
+        <figcaption><b>Doorsnede A: stijl met glas</b><span>Horizontaal gesneden</span></figcaption>
+        <div id="section"></div>
+        <p class="note" id="sec-note"></p>
+      </figure>
+      <figure>
+        <figcaption><b>Hoekdetail B: hoek zonder afdeklat</b><span>Vergroot, linksboven, van binnen</span></figcaption>
+        <div id="corner"></div>
+        <p class="note">De balken stoten recht tegen elkaar: de stijlen lopen door, de dorpels zitten ertussen. Per hoek zitten 2 pocket holes aan de buitenzijde (gestippeld), zodat je ze binnen niet ziet. De latten lopen in verstek over de hoek heen en houden de hoek extra vast.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Zaagplan</h2>
+    <div class="plan" id="plan"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Volgorde</h2>
+    <ol class="steps">
+      <li>Meet het oude glas (breedte, hoogte en dikte) en vul het in. Kies de balkbreedte die de uitkomst aangeeft.</li>
+      <li>Zaag de balken recht af: 2 stijlen over de volle hoogte en 2 dorpels ertussen.</li>
+      <li>Boor 2 pocket holes in elk dorpeleind, aan de buitenzijde (jig op 38 mm voor 40 dik, 45 mm voor 45 dik).</li>
+      <li>Lijm de hoeken met watervaste D4- of PU-lijm en schroef ze vast met RVS-schroeven. Leg het frame plat en meet de diagonalen tot ze gelijk zijn.</li>
+      <li>Zaag de vaste binnenlatten op breedte en in verstek. Lijm ze met PU-lijm gelijk met de binnenkant tegen de balk en zet ze extra vast met RVS-nageltjes om de 15 cm.</li>
+      <li>Kit de naad tussen balk en binnenlat dicht. Schuur alles en grond en lak het frame, ook de plek waar het glas komt.</li>
+      <li>Pas het oude beslag (scharnieren onder) in het kozijn en haal het raam er weer uit.</li>
+      <li>Leg het raam met de buitenkant naar boven. Plak glasband op de binnenlat, zet stelblokjes onder het glas en leg het glas erin.</li>
+      <li>Plak glasband op het glas en zet de glaslatten in verstek vast met RVS-nageltjes. Schuin de onderste glaslat iets af, zodat het water wegloopt.</li>
+      <li>Kit de naad tussen glas en glaslat aan de buitenkant af, lak de glaslatten en hang het raam terug.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const r=n=>Math.round(n*10)/10;
+const BAND_OUT=2, BAND_IN=2, KERF=4;
+
+function tick(x,y,t){return `<line x1="${x-t}" y1="${y+t}" x2="${x+t}" y2="${y-t}"/>`}
+function dimH(x1,x2,y,label,e1,e2,fs){
+  let o='<g class="dim">';
+  if(e1!=null)o+=`<line class="ext" x1="${x1}" y1="${e1}" x2="${x1}" y2="${y+(y>e1?fs*.3:-fs*.3)}"/>`;
+  if(e2!=null)o+=`<line class="ext" x1="${x2}" y1="${e2}" x2="${x2}" y2="${y+(y>e2?fs*.3:-fs*.3)}"/>`;
+  o+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`+tick(x1,y,fs*.3)+tick(x2,y,fs*.3);
+  o+=`<text x="${(x1+x2)/2}" y="${y-fs*.35}" text-anchor="middle" font-size="${fs}">${label}</text></g>`;
+  return o;
+}
+function dimV(y1,y2,x,label,e1,e2,fs){
+  let o='<g class="dim">';
+  if(e1!=null)o+=`<line class="ext" x1="${e1}" y1="${y1}" x2="${x+(x>e1?fs*.3:-fs*.3)}" y2="${y1}"/>`;
+  if(e2!=null)o+=`<line class="ext" x1="${e2}" y1="${y2}" x2="${x+(x>e2?fs*.3:-fs*.3)}" y2="${y2}"/>`;
+  o+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`+tick(x,y1,fs*.3)+tick(x,y2,fs*.3);
+  o+=`<text transform="translate(${x-fs*.35},${(y1+y2)/2}) rotate(-90)" text-anchor="middle" font-size="${fs}">${label}</text></g>`;
+  return o;
+}
+function leader(x1,y1,x2,y2,label,fs,anchor='start'){
+  const dx=anchor==='start'?fs*.4:-fs*.4;
+  return `<polyline class="leader" points="${x1},${y1} ${x2},${y2}"/><circle cx="${x1}" cy="${y1}" r="${fs*.12}" fill="var(--muted)"/>`+
+    `<text x="${x2+dx}" y="${y2+fs*.35}" font-size="${fs}" text-anchor="${anchor}">${label}</text>`;
+}
+function hatchDef(id,angle,step=2.4){
+  return `<defs><pattern id="${id}" width="${step}" height="${step}" patternUnits="userSpaceOnUse" patternTransform="rotate(${angle})"><line x1="0" y1="0" x2="0" y2="${step}" stroke="var(--wood-line)" stroke-width=".25" opacity=".7"/></pattern></defs>`;
+}
+
+function calc(p){
+  const {B,H,T,w,lb,sp,ob,g,gB,gH}=p;
+  const oB=B-2*w, oH=H-2*w;
+  return {
+    oB,oH, dagB:oB-2*lb, dagH:oH-2*lb,
+    maxB:oB-2*sp, maxH:oH-2*sp, minB:oB-2*lb+16, minH:oH-2*lb+16,
+    gl:ob-BAND_OUT, bl:T-(p.a||0)-ob-g-BAND_IN,
+    needW:(B-gB-2*sp)/2, needWH:(H-gH-2*sp)/2
+  };
+}
+
+function front(p,c){
+  const {B,H,w,lb,sp}=p;
+  let o=`<svg class="drw" viewBox="-170 -120 ${B+300} ${H+300}" role="img" aria-label="Binnenaanzicht van het raam">`;
+  o+=`<rect class="glass" x="${w+sp}" y="${w+sp}" width="${c.maxB}" height="${c.maxH}"/>`;
+  o+=`<line class="glare" x1="${w+lb+40}" y1="${w+lb+170}" x2="${w+lb+190}" y2="${w+lb+20}"/><line class="glare" x1="${w+lb+40}" y1="${w+lb+230}" x2="${w+lb+230}" y2="${w+lb+40}"/>`;
+  // balken
+  o+=`<rect class="wood" x="0" y="0" width="${w}" height="${H}"/><rect class="wood" x="${B-w}" y="0" width="${w}" height="${H}"/>`;
+  o+=`<rect class="wood" x="${w}" y="0" width="${c.oB}" height="${w}"/><rect class="wood" x="${w}" y="${H-w}" width="${c.oB}" height="${w}"/>`;
+  for(const f of [.3,.65]){
+    o+=`<line class="hatch" x1="${w*f}" y1="6" x2="${w*f}" y2="${H-6}"/><line class="hatch" x1="${B-w+w*f}" y1="6" x2="${B-w+w*f}" y2="${H-6}"/>`;
+    o+=`<line class="hatch" x1="${w+6}" y1="${w*f}" x2="${B-w-6}" y2="${w*f}"/><line class="hatch" x1="${w+6}" y1="${H-w+w*f}" x2="${B-w-6}" y2="${H-w+w*f}"/>`;
+  }
+  // latten in verstek
+  const a=w,b=w+lb,R=B-w,Rb=B-w-lb,D=H-w,Db=H-w-lb;
+  if(p.a>0){
+  o+=`<polygon class="lat" points="0,0 ${B},0 ${Rb},${b} ${b},${b}"/>`;
+  o+=`<polygon class="lat" points="0,${H} ${B},${H} ${Rb},${Db} ${b},${Db}"/>`;
+  o+=`<polygon class="lat" points="0,0 ${b},${b} ${b},${Db} 0,${H}"/>`;
+  o+=`<polygon class="lat" points="${B},0 ${Rb},${b} ${Rb},${Db} ${B},${H}"/>`;
+  for(const [x1,y1,x2,y2] of [[0,0,b,b],[B,0,Rb,b],[0,H,b,Db],[B,H,Rb,Db]])o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--wood-line)" stroke-width="1.4"/>`;
+  }else{
+    o+=`<polygon class="lat" points="${a},${a} ${R},${a} ${Rb},${b} ${b},${b}"/>`;
+    o+=`<polygon class="lat" points="${a},${D} ${R},${D} ${Rb},${Db} ${b},${Db}"/>`;
+    o+=`<polygon class="lat" points="${a},${a} ${b},${b} ${b},${Db} ${a},${D}"/>`;
+    o+=`<polygon class="lat" points="${R},${a} ${Rb},${b} ${Rb},${Db} ${R},${D}"/>`;
+  }
+  o+=`<rect class="hidden" x="${w+sp}" y="${w+sp}" width="${c.maxB}" height="${c.maxH}"/>`;
+  // labels
+  const fsL=Math.min(22,w*0.5);
+  o+=`<text class="lbl" font-size="${fsL}" text-anchor="middle" transform="translate(${w/2+fsL*.35},${H/2}) rotate(-90)">STIJL · ${H}</text>`;
+  o+=`<text class="lbl" font-size="${fsL}" text-anchor="middle" transform="translate(${B-w/2+fsL*.35},${H/2}) rotate(-90)">STIJL · ${H}</text>`;
+  o+=`<text class="lbl" font-size="${fsL}" text-anchor="middle" x="${B/2}" y="${w/2+fsL*.35}">DORPEL · ${c.oB}</text>`;
+  o+=`<text class="lbl" font-size="${fsL}" text-anchor="middle" x="${B/2}" y="${H-w/2+fsL*.35}">DORPEL · ${c.oB}</text>`;
+  o+=`<text class="lbl" font-size="26" text-anchor="middle" x="${B/2}" y="${H/2+50}">GLAS</text>`;
+  o+=`<text font-size="22" text-anchor="middle" x="${B/2}" y="${H/2+82}">max ${c.maxB} × ${c.maxH}</text>`;
+  o+=leader(B*0.6,(w+lb)/2,B*0.5,-30,(p.a>0?`afdeklat ${w+lb} breed, in verstek`:`binnenlat ${lb} breed (O1 9 × 33)`),18);
+  // scharnieren
+  o+=`<rect class="hinge" x="${w+10}" y="${H-8}" width="44" height="16"/><rect class="hinge" x="${B-w-54}" y="${H-8}" width="44" height="16"/>`;
+  // maten
+  o+=dimH(0,B,-75,B,0,0,26);
+  o+=dimV(0,H,-70,H,0,0,26);
+  o+=dimH(w+lb,B-w-lb,w+lb+90,`dag ${c.dagB}`,null,null,20);
+  o+=dimV(w+lb,H-w-lb,B-w-lb-40,`dag ${c.dagH}`,null,null,20);
+  o+=dimH(0,w,H+50,w,H,H,20);
+  o+=dimH(w,B-w,H+105,`tussen balken ${c.oB}`,H-w,H-w,20);
+  o+=dimV(w,H-w,B+70,`tussen balken ${c.oH}`,B-w,B-w,20);
+  o+=`<text font-size="20" text-anchor="middle" x="${B/2}" y="${H+160}" fill="var(--muted)">▼ scharnieren onder · valt naar binnen</text>`;
+  return o+'</svg>';
+}
+
+function section(p,c){
+  const {T,w,lb,sp,g,ob}=p, gl=c.gl, bl=c.bl, X=w+lb, gEnd=X+48;
+  let o=`<svg class="drw" viewBox="-36 -36 ${gEnd+62} ${T+76}" role="img" aria-label="Doorsnede van balk, latten en glas">`+hatchDef('hA',45)+hatchDef('hL',0,1.8);
+  // balk
+  o+=`<rect class="wood" x="0" y="0" width="${w}" height="${T-p.a}"/><rect x="0" y="0" width="${w}" height="${T-p.a}" fill="url(#hA)"/>`;
+  // glas
+  o+=`<rect class="glass" x="${w+sp}" y="${ob}" width="${gEnd-w-sp}" height="${g}"/>`;
+  o+=`<polyline class="brk" points="${gEnd},${ob-2} ${gEnd+2},${ob+g*.3} ${gEnd-2},${ob+g*.7} ${gEnd},${ob+g+2}"/>`;
+  // glaslat buiten
+  if(gl>0){
+    o+=`<rect class="lat" x="${w}" y="0" width="${lb}" height="${gl}"/><rect x="${w}" y="0" width="${lb}" height="${gl}" fill="url(#hL)"/>`;
+    o+=`<line class="screw" x1="${w+lb*.65}" y1="${gl*.3}" x2="${w-8}" y2="${gl*.3+7}"/>`;
+  }
+  o+=`<rect class="band" x="${X-9}" y="${Math.max(gl,0)}" width="9" height="${ob-Math.max(gl,0)}"/>`;
+  o+=`<polygon class="kit" points="${X},${Math.max(gl,0)} ${X+4},${ob} ${X},${ob}"/>`;
+  // binnenlat
+  o+=`<rect class="band" x="${X-9}" y="${ob+g}" width="9" height="${BAND_IN}"/>`;
+  if(bl>0){
+    const yb=T-p.a-bl;
+    o+=`<rect class="lat" x="${w}" y="${yb}" width="${lb}" height="${bl}"/><rect x="${w}" y="${yb}" width="${lb}" height="${bl}" fill="url(#hL)"/>`;
+    o+=`<line class="seam" x1="${w}" y1="${yb}" x2="${w}" y2="${T-p.a}"/>`;
+  }
+  if(p.a>0){
+    o+=`<rect class="lat" x="0" y="${T-p.a}" width="${w+lb}" height="${p.a}"/>`;
+    o+=`<line class="screw" x1="${w*.5}" y1="${T}" x2="${w*.5}" y2="${T-p.a-6}"/><line class="screw" x1="${w+lb*.5}" y1="${T}" x2="${w+lb*.5}" y2="${T-p.a-Math.min(4,Math.max(bl,1))}"/>`;
+    o+=leader(w+lb-3,T-p.a/2,X+30,T+30,`afdeklat ${p.a}×${w+lb}`,3.4);
+  }
+  // labels
+  o+=`<text class="lbl" font-size="4.4" x="0" y="-26">BUITEN</text><text class="lbl" font-size="4.4" x="0" y="${T+30}">BINNEN</text>`;
+  o+=`<text class="lbl" font-size="4.2" x="${w/2}" y="${T/2+1.5}" text-anchor="middle">BALK</text>`;
+  if(gl>0)o+=leader(w+lb/2,gl/2,X+14,-16,`glaslat ${lb}×${r(gl)}`,3.4);
+  o+=leader(X+1.5,ob-1,X+26,-8,'kit',3.4);
+  o+=leader(X-4,ob+g+1.5,X+22,T+12,'glasband',3.4);
+  o+=leader(gEnd-12,ob+g/2,gEnd-2,T+20,`glas ${g}`,3.4);
+  if(bl>0)o+=leader(w+lb/2,T-p.a-bl/2,w+lb/2-6,T+22,`binnenlat ${lb}×${r(bl)}`,3.4,'end');
+  if(bl>0)o+=leader(w,T-p.a-bl/2,w-14,T+12,'lijmnaad',3.4,'end');
+  o+=leader(w+sp/2,ob+g/2,-4,-14,`speling ${sp}`,3.4,'end');
+  // maten
+  o+=dimH(0,w,T+6,w,T,T,3.8);
+  o+=dimV(0,T,-9,T,0,0,3.8);
+  o+=dimH(w,X,-8,lb,0,0,3.6);
+  const xr=gEnd+12;
+  o+=dimV(0,ob,xr,ob,gEnd-20,gEnd-20,3.4);
+  o+=dimV(ob,ob+g,xr,g,null,null,3.4);
+  o+=dimV(ob+g,T,xr,r(T-ob-g),null,null,3.4);
+  return o+'</svg>';
+}
+
+function corner(p){
+  const {w,lb,sp}=p, Z=w+lb+70;
+  let o=`<svg class="drw" viewBox="-30 -32 ${Z+110} ${Z+46}" role="img" aria-label="Hoekdetail van binnen">`+hatchDef('hS',90)+hatchDef('hD',0);
+  o+=`<rect class="glass" x="${w+sp}" y="${w+sp}" width="${Z-w-sp}" height="${Z-w-sp}"/>`;
+  o+=`<rect class="wood" x="0" y="0" width="${w}" height="${Z}"/><rect x="0" y="0" width="${w}" height="${Z}" fill="url(#hS)"/>`;
+  o+=`<rect class="wood" x="${w}" y="0" width="${Z-w}" height="${w}"/><rect x="${w}" y="0" width="${Z-w}" height="${w}" fill="url(#hD)"/>`;
+  o+=`<polygon class="lat" points="${w},${w} ${Z},${w} ${Z},${w+lb} ${w+lb},${w+lb}"/>`;
+  o+=`<polygon class="lat" points="${w},${w} ${w+lb},${w+lb} ${w+lb},${Z} ${w},${Z}"/>`;
+  // pocket holes (buitenzijde, verborgen)
+  for(const f of [.3,.7]){
+    const y=w*f;
+    o+=`<rect class="hid-ink" x="${w+6}" y="${y-3.5}" width="22" height="7" rx="3.5"/>`;
+    o+=`<line class="hid-ink" x1="${w+6}" y1="${y}" x2="${w-18}" y2="${y}"/>`;
+  }
+  o+=`<line class="seam" x1="${w}" y1="0" x2="${w}" y2="${w}"/>`;
+  o+=`<line class="seam" x1="${w}" y1="${w}" x2="${w+lb}" y2="${w+lb}"/>`;
+  // breuklijnen
+  o+=`<polyline class="brk" points="${Z},-3 ${Z+2},${w*.4} ${Z-2},${w*.6} ${Z},${w+lb+3}"/>`;
+  o+=`<polyline class="brk" points="-3,${Z} ${w*.4},${Z+2} ${w*.6},${Z-2} ${w+lb+3},${Z}"/>`;
+  // labels
+  o+=`<text class="lbl" font-size="4.6" x="${w/2}" y="${Z-14}" text-anchor="middle" transform="rotate(-90 ${w/2} ${Z-14})">STIJL</text>`;
+  o+=`<text class="lbl" font-size="4.6" x="${Z-24}" y="${w/2+1.6}" text-anchor="middle">DORPEL</text>`;
+  o+=leader(w+18,w*.3,w+44,-16,'pocket holes, buitenzijde',3.4);
+  o+=leader(w,w*.85,Z+4,w+lb+4,'balknaad: lijm + schroeven',3.4);
+  o+=leader(w+lb*.5,w+lb*.5,Z+4,w+lb+18,'verstek binnenlat',3.4);
+  o+=leader(w+lb+30,w+lb+30,Z+4,w+lb+34,'glas',3.4);
+  o+=dimH(0,w,-8,w,0,0,3.6);
+  o+=dimV(w,w+lb,-8,lb,0,0,3.4);
+  return o+'</svg>';
+}
+
+function compare(p,c){
+  const OX=205, {T,w,lb,sp,g,ob}=p, gl=c.gl, bl=c.bl;
+  const koz=()=>{const pts=`-60,-24 12,-24 12,0 -2,0 -2,41.5 -60,41.5`;
+    return `<polygon class="lat" points="${pts}"/><polygon points="${pts}" fill="url(#hK)"/><text class="lbl" font-size="4.2" x="-31" y="22" text-anchor="middle">KOZIJN</text>`+
+      leader(6,-12,20,-32,'aanslag',3.4)+dimV(0,41.5,-68,'41,5',-60,-60,3.4);};
+  let o=`<svg class="drw" viewBox="-82 -56 ${OX+240} 140" role="img" aria-label="Dwarsdoorsnede van een traditioneel raam en van jouw raam in het kozijn">`+hatchDef('hK',45)+hatchDef('hR',135)+hatchDef('hT',0,1.8);
+  o+=`<text class="lbl" font-size="4" x="-80" y="-46" fill="var(--muted)">BUITEN ↑</text><text class="lbl" font-size="4" x="-80" y="80" fill="var(--muted)">BINNEN ↓</text>`;
+  // A: traditioneel
+  const A=`0,0 40,0 40,16 55,16 55,40 0,40`;
+  o+=`<g>`+koz();
+  o+=`<rect class="glass" x="43" y="12" width="77" height="4"/><polyline class="brk" points="120,10 122,13 118,15 120,18"/>`;
+  o+=`<polygon class="wood" points="${A}"/><polygon points="${A}" fill="url(#hR)"/>`;
+  o+=`<polygon class="kit" points="40,3 40,12 55,12"/>`;
+  o+=`<text class="lbl" font-size="4.8" x="0" y="-42">TRADITIONEEL ORIGINEEL</text>`;
+  o+=leader(45,9,62,-14,'stopverf',3.4)+leader(100,14,100,30,'enkel glas 4',3.4);
+  o+=leader(48,28,62,52,'profiel uit één stuk',3.4)+leader(47,16,75,42,'sponning',3.4);
+  o+=dimV(0,40,-6,40,null,null,3.2)+`</g>`;
+  // B: jouw raam
+  const X=w+lb, gEnd=X+50;
+  o+=`<g transform="translate(${OX},0)">`+koz();
+  o+=`<rect class="glass" x="${w+sp}" y="${ob}" width="${gEnd-w-sp}" height="${g}"/><polyline class="brk" points="${gEnd},${ob-2} ${gEnd+2},${ob+g*.3} ${gEnd-2},${ob+g*.7} ${gEnd},${ob+g+2}"/>`;
+  o+=`<rect class="wood" x="0" y="0" width="${w}" height="${T-p.a}"/><rect x="0" y="0" width="${w}" height="${T-p.a}" fill="url(#hR)"/>`;
+  if(gl>0)o+=`<rect class="lat" x="${w}" y="0" width="${lb}" height="${gl}"/><rect x="${w}" y="0" width="${lb}" height="${gl}" fill="url(#hT)"/>`;
+  o+=`<rect class="band" x="${X-9}" y="${Math.max(gl,0)}" width="9" height="${ob-Math.max(gl,0)}"/><polygon class="kit" points="${X},${Math.max(gl,0)} ${X+4},${ob} ${X},${ob}"/>`;
+  o+=`<rect class="band" x="${X-9}" y="${ob+g}" width="9" height="${BAND_IN}"/>`;
+  if(bl>0){
+    const yb=T-p.a-bl;
+    o+=`<rect class="lat" x="${w}" y="${yb}" width="${lb}" height="${bl}"/><rect x="${w}" y="${yb}" width="${lb}" height="${bl}" fill="url(#hT)"/>`;
+    o+=`<line class="seam" x1="${w}" y1="${yb}" x2="${w}" y2="${T-p.a}"/>`;
+  }
+  if(p.a>0)o+=`<rect class="lat" x="0" y="${T-p.a}" width="${w+lb}" height="${p.a}"/>`;
+  o+=`<text class="lbl" font-size="4.8" x="0" y="-42">JOUW RAAM, AANGEPAST</text>`;
+  o+=`<text class="lbl" font-size="4" x="${w/2}" y="${T/2+1.4}" text-anchor="middle">BALK</text>`;
+  if(gl>0)o+=leader(w+lb/2,gl/2,X+18,-14,`glaslat ${lb}×${r(gl)} + kit`,3.4);
+  o+=leader(gEnd-10,ob+g/2,gEnd-6,T+12,`dubbel glas ${g}`,3.4);
+  if(bl>0)o+=leader(w+lb/2,T-p.a-bl/2,X+16,T+24,`binnenlat ${lb}×${r(bl)}`,3.4);
+  if(p.a>0)o+=leader(w*.4,T-p.a/2,w*.4-6,T+30,`afdeklat over balk + lat`,3.4,'end');
+  o+=dimV(0,T,-6,T,null,null,3.2)+`</g>`;
+  return o+'</svg>';
+}
+
+function pack(pieces,len){
+  const sorted=[...pieces].sort((a,b)=>b[0]-a[0]), bins=[];
+  for(const pc of sorted){
+    if(pc[0]>len)return null;
+    let b=bins.find(b=>b.used+pc[0]+KERF<=len);
+    if(!b){b={used:0,items:[]};bins.push(b)}
+    b.items.push(pc);b.used+=pc[0]+KERF;
+  }
+  return bins;
+}
+function planGroup(title,txt,pieces,len,cls){
+  const bins=pack(pieces,len);
+  let h=`<div class="plan-group"><h3>${title}</h3>`;
+  if(!bins)return h+`<p class="muted">Een onderdeel is langer dan ${len} mm. Kies een langere lat.</p></div>`;
+  h+=`<p class="muted">${txt} Je hebt ${bins.length} ${bins.length===1?'lat':'latten'} van ${len} mm nodig.</p>`;
+  bins.forEach((b,i)=>{
+    h+=`<div style="display:grid;gap:4px"><div class="lat-bar">`;
+    for(const [l,n] of b.items)h+=`<div class="piece ${cls}" style="flex:0 0 ${l/len*100}%" title="${n} ${l} mm">${n} ${l}</div>`;
+    h+=`<div class="rest" style="flex:1 1 auto">rest ${len-b.used}</div></div><div class="lat-scale"><span>Lat ${i+1}</span><span>${len} mm</span></div></div>`;
+  });
+  return h+'</div>';
+}
+
+function update(){
+  const p={}; for(const k of ['B','H','T','w','lb','sp','ob','gB','gH','g','L','a'])p[k]=parseFloat($(k).value)||0;
+  const c=calc(p), {B,H,T,w,lb,g,gB,gH}=p;
+  $('st-raam').textContent=`${B} breed × ${H} hoog`;
+  $('st-balk').textContent=`${w} × ${T-p.a} mm`;
+  $('results').innerHTML=[
+    ['Stijlen',`2 × ${H}`],['Dorpels',`2 × ${c.oB}`],['Balk',`${w} breed × ${T-p.a} dik`],...(p.a>0?[['Afdeklat binnen',`${p.a} × ${w+lb}, 2 × ${B} + 2 × ${H}`]]:[]),
+    ['Tussen balken (b × h)',`${c.oB} × ${c.oH}`],['Dagmaat (b × h)',`${c.dagB} × ${c.dagH}`],
+    null,
+    ['Glaslat buiten',`${lb} × ${r(c.gl)}, 2 × ${c.oB} + 2 × ${c.oH}`],['Binnenlat',`${lb} × ${r(c.bl)}, 2 × ${c.oB} + 2 × ${c.oH}`],
+    null,
+    ['Glas max (b × h)',`${c.maxB} × ${c.maxH}`],['Glas min (b × h)',`${c.minB} × ${c.minH}`],
+    ['Balkbreedte voor jouw glas',`stijlen ${r(c.needW)} · dorpels ${r(c.needWH)}`]
+  ].map(x=>x?`<dt>${x[0]}</dt><dd>${x[1]}</dd>`:'<div class="sep"></div>').join('');
+  const v=[];
+  const fit=gB<=c.maxB&&gH<=c.maxH&&gB>=c.minB&&gH>=c.minH;
+  if(fit)v.push(`<span class="pill ok">Glas past</span> <span class="muted">${gB} × ${gH} valt tussen min en max.</span>`);
+  else if(gB>c.maxB||gH>c.maxH)v.push(`<span class="pill bad">Glas te groot</span> <span class="muted">Maak de balk smaller: stijlen ${r(c.needW)} en dorpels ${r(c.needWH)} breed.</span>`);
+  else v.push(`<span class="pill bad">Glas te klein</span> <span class="muted">Maak de balk breder: stijlen ${r(c.needW)} en dorpels ${r(c.needWH)} breed, of neem bredere latten.</span>`);
+  if(Math.abs(c.needW-c.needWH)>2)v.push(`<span class="pill warn">Let op</span> <span class="muted">Stijlen en dorpels vragen een andere breedte. Zaag ze elk op hun eigen maat.</span>`);
+  if(c.gl<8)v.push(`<span class="pill bad">Glaslat te dun</span> <span class="muted">Buiten blijft maar ${r(c.gl)} mm over.</span>`);
+  if(c.bl<5)v.push(`<span class="pill bad">Binnenlat te dun</span> <span class="muted">Binnen blijft maar ${r(c.bl)} mm over. Neem een dikkere balk of dunner glas.</span>`);
+  else v.push(`<span class="pill ok">Dikte klopt</span> <span class="muted">${r(c.gl)} lat + ${BAND_OUT} band + ${g} glas + ${BAND_IN} band + ${r(c.bl)} lat + ${p.a} afdeklat = ${T} mm.</span>`);
+  $('verdict').innerHTML=v.map(x=>`<div>${x}</div>`).join('');
+  $('front').innerHTML=front(p,c);
+  $('section').innerHTML=section(p,c);
+  $('corner').innerHTML=corner(p);
+  $('compare').innerHTML=compare(p,c);
+  $('sec-note').textContent=`Het glas zit tussen de vaste binnenlat (${lb} × ${r(c.bl)}) en de glaslat buiten (${lb} × ${r(c.gl)}), met glasband aan beide kanten en ${p.sp} mm speling tot de balk. De binnenlat is gelijmd en genageld, de glaslat alleen genageld en buiten afgekit. Hornbach-latten die passen: meranti O1 (9 × 33) voor binnen en O5 (12 × 33) voor buiten, op ${lb} mm breed gezaagd.`;
+  const pcB=[[H,'stijl'],[H,'stijl'],[c.oB,'dorpel'],[c.oB,'dorpel']];
+  const pcL=[[c.oB,'lang'],[c.oB,'lang'],[c.oH,'kort'],[c.oH,'kort']];
+  $('plan').innerHTML=
+    planGroup(`Balk ${w} × ${T-p.a}`,`Recht afkorten, zaagsnede ${KERF} mm.`,pcB,p.L,'')+
+    planGroup(`Binnenlat ${lb} × ${r(c.bl)}`,`In verstek. De maat is de lange kant, tegen de balk gemeten. Zaag op het werk na.`,pcL,3050,'l')+
+    planGroup(`Glaslat buiten ${lb} × ${r(c.gl)}`,`In verstek, net als de binnenlat.`,pcL,3050,'l')+(p.a<=0?'':
+    planGroup(`Afdeklat binnen ${p.a} × ${w+lb}`,`In verstek, over de volle buitenmaat van het raam. Zaag de stroken uit een meranti plank of uit watervast triplex.`,[[B,'lang'],[B,'lang'],[H,'kort'],[H,'kort']],2440,'l'));
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{$('T').value=b.dataset.total?b.dataset.total:(+b.dataset.t+(parseFloat($('a').value)||0));$('w').value=b.dataset.w;update()}));
+update();
+</script>
