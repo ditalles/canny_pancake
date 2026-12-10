@@ -1,7 +1,8 @@
 // =====================================================================
 //  Tikstok (tick stick / spiling stick), 3D-printbaar
 //  Om hoeken en vormen over te nemen: punt in het hoekpunt zetten,
-//  omtrek of streep + keep aftekenen, later precies terugleggen.
+//  langs de rechte kant en door een halve ronding aftekenen,
+//  later precies terugleggen.
 // =====================================================================
 
 // ---------- MATEN (pas aan) ----------
@@ -12,13 +13,15 @@ dikte   = 4;     // mm
 hoek_A  = 40;    // graden, symmetrische punt A (voor hoeken tot ±140°)
 hoek_B  = 25;    // graden, scherpe beitelpunt B langs de rechte onderkant (voor spitse hoeken)
 
-// Keepjes: [positie vanaf punt A in mm, breedte, diepte]
-keep_v_boven      = [45, 6, 4];    // 1: V-keep in de bovenkant
-keep_dubbel_onder = [76, 6, 4];    // 2: dubbele V-keep in de onderkant (2 V's naast elkaar)
-keep_vierkant     = [100, 5, 3];   // 3: vierkante keep in de bovenkant
+// Halve rondjes in de rand: [positie vanaf punt A in mm, diameter]
+rond_1 = [48, 12];             // 1: één halve ronding Ø12 in de bovenkant
+rond_2 = [[72, 8], [83, 8]];   // 2: twee kleine halve rondingen Ø8 in de onderkant
+rond_3 = [105, 16];            // 3: één grote halve ronding Ø16 in de bovenkant
 
 tekst_diepte  = 0.6;  // mm, verzonken
 tekst_grootte = 4.5;  // mm
+
+$fn = 96;
 
 // ---------- AFGELEID ----------
 la = (breedte / 2) / tan(hoek_A / 2);   // lengte punt A
@@ -26,35 +29,12 @@ lb = breedte / tan(hoek_B);              // lengte punt B
 B  = breedte;
 
 assert(la + lb + 40 < lengte, "Stok te kort voor deze punthoeken");
-assert(keep_v_boven[0] > la + 8 && keep_vierkant[0] < lengte - lb - 8,
-       "Keepjes moeten tussen de twee punten liggen");
+assert(rond_1[0] - rond_1[1] / 2 > la + 4 && rond_3[0] + rond_3[1] / 2 < lengte - lb - 4,
+       "Rondjes moeten tussen de twee punten liggen");
+assert(rond_3[1] / 2 < B - 6, "Ronding 3 te diep voor deze breedte");
 
-// ---------- OMTREK ----------
-function v_onder(p) = let(x = p[0], w = p[1], d = p[2])
-    [[x - w/2, 0], [x, d], [x + w/2, 0]];
-
-onderkant = concat(
-    [[la, 0]],
-    v_onder([keep_dubbel_onder[0] - keep_dubbel_onder[1] * 0.6,
-             keep_dubbel_onder[1], keep_dubbel_onder[2]]),
-    v_onder([keep_dubbel_onder[0] + keep_dubbel_onder[1] * 0.6,
-             keep_dubbel_onder[1], keep_dubbel_onder[2]]),
-    [[lengte, 0]]                                   // punt B (op de rechte onderkant)
-);
-
-bovenkant = concat(
-    [[lengte - lb, B]],
-    [[keep_vierkant[0] + keep_vierkant[1]/2, B],
-     [keep_vierkant[0] + keep_vierkant[1]/2, B - keep_vierkant[2]],
-     [keep_vierkant[0] - keep_vierkant[1]/2, B - keep_vierkant[2]],
-     [keep_vierkant[0] - keep_vierkant[1]/2, B]],
-    [[keep_v_boven[0] + keep_v_boven[1]/2, B],
-     [keep_v_boven[0], B - keep_v_boven[2]],
-     [keep_v_boven[0] - keep_v_boven[1]/2, B]],
-    [[la, B]]
-);
-
-omtrek = concat([[0, B / 2]], onderkant, bovenkant);   // [0, B/2] = punt A
+// Omtrek: punt A links, punt B rechts op de rechte onderkant
+omtrek = [[0, B / 2], [la, 0], [lengte, 0], [lengte - lb, B], [la, B]];
 
 module label(t, x, y, s = tekst_grootte) {
     translate([x, y, dikte - tekst_diepte])
@@ -64,10 +44,15 @@ module label(t, x, y, s = tekst_grootte) {
 }
 
 difference() {
-    linear_extrude(dikte) polygon(omtrek);
-    label("A", la + 6, B / 2);
+    linear_extrude(dikte) difference() {
+        polygon(omtrek);
+        translate([rond_1[0], B]) circle(d = rond_1[1]);
+        for (r = rond_2) translate([r[0], 0]) circle(d = r[1]);
+        translate([rond_3[0], B]) circle(d = rond_3[1]);
+    }
+    label("A", la + 4, B / 2);
     label("B", lengte - lb - 2, B * 0.32, 4);
-    label("1", keep_v_boven[0], B - keep_v_boven[2] - 4.5);
-    label("2", keep_dubbel_onder[0], keep_dubbel_onder[2] + 4.5);
-    label("3", keep_vierkant[0], B - keep_vierkant[2] - 4.5);
+    label("1", rond_1[0], B - rond_1[1] / 2 - 4);
+    label("2", (rond_2[0][0] + rond_2[1][0]) / 2, rond_2[0][1] / 2 + 5);
+    label("3", rond_3[0], B - rond_3[1] / 2 - 3.2, 3.8);
 }
